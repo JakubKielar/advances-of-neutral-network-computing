@@ -1,0 +1,21 @@
+Test-set anomaly detection evaluation
+Threshold: 99.0 percentile of normal validation errors only
+Confusion matrix layout: rows=true [normal, fault], columns=predicted [normal, fault]
+
+autoencoder:
+  threshold: 0.37844947
+  precision: 0.999625
+  recall:    0.968886
+  F1:        0.984016
+  ROC-AUC:   0.999299
+  confusion matrix: [[975, 2], [171, 5325]]
+
+pca:
+  threshold: 0.03070928
+  precision: 0.998837
+  recall:    0.781659
+  F1:        0.877003
+  ROC-AUC:   0.923476
+  confusion matrix: [[972, 5], [1200, 4296]]
+
+Histogram: results/09_test_error_histogram_comparison.png

@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "architecture": {
+    "in_dim": 6,
+    "hidden": [
+      32,
+      8
+    ],
+    "params": 974
+  },
+  "selection": {
+    "model_criterion": "lowest validation reconstruction MSE",
+    "threshold_policy": "99th percentile of normal validation reconstruction errors",
+    "best_epoch": 375,
+    "best_validation_mse": 6.543805648107082e-05,
+    "threshold_quantile": 99.0,
+    "threshold": 0.00013262439460959285
+  },
+  "hyperparameters": {
+    "learning_rate": 0.001,
+    "batch_size": 64,
+    "max_epochs": 500,
+    "patience": 30,
+    "min_delta": 1e-06
+  }
+}

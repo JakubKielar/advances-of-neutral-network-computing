@@ -1,0 +1,76 @@
+=== EDA: detect_dataset.csv ===
+file: C:\Users\Kuba\Desktop\STUDIA\mgr inf\Semestr 2\Advances of neutral network\project_ANNC\project\data\detect_dataset.csv
+size on disk: 952095 bytes
+
+shape (rows, cols): (12001, 9)
+column list: ['Output (S)', 'Ia', 'Ib', 'Ic', 'Va', 'Vb', 'Vc', 'Unnamed: 7', 'Unnamed: 8']
+
+dtypes:
+Output (S)      int64
+Ia            float64
+Ib            float64
+Ic            float64
+Va            float64
+Vb            float64
+Vc            float64
+Unnamed: 7    float64
+Unnamed: 8    float64
+
+--- missing values per column ---
+'Output (S)'   missing=0 (0.00% of 12001 rows)
+'Ia'           missing=0 (0.00% of 12001 rows)
+'Ib'           missing=0 (0.00% of 12001 rows)
+'Ic'           missing=0 (0.00% of 12001 rows)
+'Va'           missing=0 (0.00% of 12001 rows)
+'Vb'           missing=0 (0.00% of 12001 rows)
+'Vc'           missing=0 (0.00% of 12001 rows)
+'Unnamed: 7'   missing=12001 (100.00% of 12001 rows)
+'Unnamed: 8'   missing=12001 (100.00% of 12001 rows)
+
+label column: Output (S)
+feature columns: ['Ia', 'Ib', 'Ic', 'Va', 'Vb', 'Vc']
+label unique values: [0, 1]
+
+--- class distribution (Output (S)) ---
+class 0 : 6505 samples (54.20%)
+class 1 : 5496 samples (45.80%)
+
+duplicated full rows: 0
+
+--- describe() for features + label ---
+                 Ia            Ib            Ic            Va            Vb            Vc    Output (S)
+count  12001.000000  12001.000000  12001.000000  12001.000000  12001.000000  12001.000000  12001.000000
+mean       6.709369    -26.557793     22.353043      0.010517     -0.015498      0.004980      0.457962
+std      377.158470    357.458613    302.052809      0.346221      0.357644      0.349272      0.498250
+min     -883.542316   -900.526951   -883.357762     -0.620748     -0.659921     -0.612709      0.000000
+25%      -64.348986    -51.421937    -54.562257     -0.237610     -0.313721     -0.278951      0.000000
+50%       -3.239788      4.711283     -0.399419      0.002465     -0.007192      0.008381      0.000000
+75%       53.823453     69.637787     45.274542      0.285078      0.248681      0.289681      1.000000
+max      885.738571    889.868884    901.274261      0.609864      0.627875      0.608243      1.000000
+
+--- Pearson correlation (features + label) ---
+                  Ia        Ib        Ic        Va        Vb        Vc  Output (S)
+Ia          1.000000 -0.375477 -0.275694  0.032598 -0.158207  0.129686    0.039408
+Ib         -0.375477  1.000000 -0.530187 -0.027052  0.032248 -0.006205   -0.134028
+Ic         -0.275694 -0.530187  1.000000 -0.001813 -0.096194  0.100298    0.120044
+Va          0.032598 -0.027052 -0.001813  1.000000 -0.507928 -0.471163   -0.035377
+Vb         -0.158207  0.032248 -0.096194 -0.507928  1.000000 -0.520478    0.012206
+Vc          0.129686 -0.006205  0.100298 -0.471163 -0.520478  1.000000    0.022570
+Output (S)  0.039408 -0.134028  0.120044 -0.035377  0.012206  0.022570    1.000000
+
+--- saved files in results/ ---
+  01_class_distribution.png (39807 bytes)
+  02_feature_histograms.png (110011 bytes)
+  03_boxplots_by_class.png (59482 bytes)
+  04_correlation_heatmap.png (87380 bytes)
+  05_missing_values.png (38502 bytes)
+  06_first_samples_overview.png (167326 bytes)
+  07_training_loss.png (59088 bytes)
+  08_validation_errors_threshold.png (46530 bytes)
+  09_test_error_histogram_comparison.png (65337 bytes)
+  autoencoder_model_threshold_comparison.csv (2509 bytes)
+  eda_summary.txt (3265 bytes)
+  split_summary.txt (1494 bytes)
+  test_evaluation.json (985 bytes)
+  test_evaluation_summary.txt (595 bytes)
+  training_summary.txt (2397 bytes)

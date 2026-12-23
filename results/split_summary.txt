@@ -1,0 +1,34 @@
+=== prepare_data: split + scaler ===
+SEED=42  TRAIN_FRAC=0.70  VAL_FRAC=0.15 (fractions of the normal class)
+seed: torch also seeded
+dropping fully-empty columns: ['Unnamed: 7', 'Unnamed: 8']
+loaded: 12001 rows, features=['Ia', 'Ib', 'Ic', 'Va', 'Vb', 'Vc']
+normal (0): 6505, fault (1): 5496
+CHECK labels are only {0,1}          : OK
+CHECK no faults in train             : OK
+CHECK no faults in val               : OK
+CHECK all faults in test             : OK
+CHECK normal counts add up           : OK
+CHECK train/val/test-norm disjoint   : OK
+CHECK scaled train mean ~0           : OK
+CHECK scaled train std ~1            : OK
+
+--- split sizes ---
+train       : 4553 (100% normal) = 37.94% of all data
+val         : 975 (100% normal) = 8.12% of all data
+test normal : 977
+test faults : 5496 (all faults)
+test total  : 6473 (84.91% faults) = 53.94% of all data
+
+--- scaler (fitted on train only) ---
+  Ia  mean=    -7.218789 std=  44.858947
+  Ib  mean=    18.037969 std=  47.739992
+  Ic  mean=   -11.236873 std=  48.136414
+  Va  mean=     0.017663 std=   0.431540
+  Vb  mean=    -0.018734 std=   0.429043
+  Vc  mean=     0.001071 std=   0.421742
+  scaled val  means: [0.0303, -0.0613, 0.0357, 0.0567, -0.0186, -0.0391]
+  scaled test means: [0.5711, -1.7227, 1.2884, -0.0392, 0.0168, 0.0231]
+
+saved: C:\Users\Kuba\Desktop\STUDIA\mgr inf\Semestr 2\Advances of neutral network\project_ANNC\project\data\fault_detection_split.npz (674988 bytes)
+FINAL: ALL CHECKS OK

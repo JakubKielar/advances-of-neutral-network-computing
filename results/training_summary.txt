@@ -1,0 +1,47 @@
+=== train_autoencoder ===
+SEED=42 hidden=(16, 4) lr=0.001 batch=64 max_epochs=500 patience=30 quantile=99.0
+X_train (4553, 6) (label sum=0)  X_val (975, 6) (label sum=0)
+device: cpu
+model parameters: 362
+Autoencoder(
+  (encoder): Sequential(
+    (0): Linear(in_features=6, out_features=16, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=16, out_features=4, bias=True)
+    (3): ReLU()
+  )
+  (decoder): Sequential(
+    (0): Linear(in_features=4, out_features=16, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=16, out_features=6, bias=True)
+  )
+)
+epoch   0  train 0.999076  val 0.930191  best 0.930191 (ep 0)  patience 0
+epoch  25  train 0.016818  val 0.022177  best 0.022084 (ep 24)  patience 1
+epoch  50  train 0.016072  val 0.021142  best 0.021142 (ep 50)  patience 0
+epoch  75  train 0.014897  val 0.020074  best 0.020074 (ep 75)  patience 0
+epoch 100  train 0.013601  val 0.018744  best 0.018744 (ep 100)  patience 0
+epoch 125  train 0.012355  val 0.017513  best 0.017513 (ep 125)  patience 0
+epoch 150  train 0.011237  val 0.016166  best 0.016166 (ep 150)  patience 0
+epoch 175  train 0.010470  val 0.015773  best 0.015267 (ep 169)  patience 6
+epoch 200  train 0.009711  val 0.014415  best 0.014374 (ep 199)  patience 1
+epoch 225  train 0.009221  val 0.014053  best 0.013970 (ep 218)  patience 7
+epoch 250  train 0.008910  val 0.013823  best 0.013572 (ep 249)  patience 1
+epoch 275  train 0.008842  val 0.013236  best 0.013236 (ep 275)  patience 0
+epoch 300  train 0.008724  val 0.013585  best 0.013029 (ep 298)  patience 2
+epoch 325  train 0.008707  val 0.013412  best 0.012901 (ep 324)  patience 1
+epoch 350  train 0.008237  val 0.013146  best 0.012886 (ep 326)  patience 24
+epoch 356  train 0.008395  val 0.012927  best 0.012886 (ep 326)  patience 30
+early stopping: no val improvement for 30 epochs
+restored best weights: epoch 326 (val MSE 0.012886)
+epochs trained: 357
+
+--- per-sample reconstruction errors (MSE over 6 features) ---
+train: mean=0.008249 p99=0.066133 max=1.382885
+val  : mean=0.012886 p99=0.378449 max=1.203013
+THRESHOLD = 99.0 percentile of VAL errors = 0.378449
+val samples above threshold: 10 / 975 (1.03%)
+
+saved: models/autoencoder.pt, models/autoencoder_meta.json
+saved: results/07_training_loss.png, results/08_validation_errors_threshold.png
+FINAL: training done, threshold computed on validation only
